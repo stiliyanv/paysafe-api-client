@@ -1,8 +1,8 @@
 # Paysafe 3D Secure API client
 
 [![CI](https://github.com/stiliyanv/paysafe-api-client/actions/workflows/ci.yml/badge.svg)](https://github.com/stiliyanv/paysafe-api-client/actions/workflows/ci.yml)
-![Java 8](https://img.shields.io/badge/Java-8-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.2-6DB33F)
+![Java 17](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.0-6DB33F)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
 A Spring Boot service that integrates the [Paysafe 3D Secure API](https://developer.paysafe.com/en/classic-apis/3ds/typical-api-calls/verify-that-the-service-is-accessible/). It exposes its own simple REST endpoints and turns each one into the matching Paysafe call: checking the service status, running a card enrollment check, authenticating a cardholder and looking up an authentication.
@@ -21,7 +21,7 @@ The app maps Paysafe's JSON responses to Java models (`EnrollmentCheck`, `Authen
 
 ## Tech stack
 
-Java 8 · Spring Boot 2.2 (Web) · RestTemplate · Maven
+Java 17 · Spring Boot 3.0 (Web) · RestTemplate · Maven
 
 ## Build and run
 
