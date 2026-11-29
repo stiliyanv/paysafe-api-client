@@ -1,13 +1,42 @@
-# paysafe-api-client
+# Paysafe 3D Secure API client
 
-Spring Boot project that integrates PaySafe API. The program is able to execute requests to some of the [Typical API Calls](https://developer.paysafe.com/en/classic-apis/3ds/typical-api-calls/verify-that-the-service-is-accessible/) endpoints through its own API.
+[![CI](https://github.com/stiliyanv/paysafe-api-client/actions/workflows/ci.yml/badge.svg)](https://github.com/stiliyanv/paysafe-api-client/actions/workflows/ci.yml)
+![Java 8](https://img.shields.io/badge/Java-8-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.2-6DB33F)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue)
+
+A Spring Boot service that integrates the [Paysafe 3D Secure API](https://developer.paysafe.com/en/classic-apis/3ds/typical-api-calls/verify-that-the-service-is-accessible/). It exposes its own simple REST endpoints and turns each one into the matching Paysafe call: checking the service status, running a card enrollment check, authenticating a cardholder and looking up an authentication.
+
+## How it works
+
+```mermaid
+flowchart LR
+    client([Client]) -- "GET /service-status<br/>GET /testaccount/..." --> app[paysafe-api-client<br/>:8090]
+    app -- "REST (RestTemplate)" --> paysafe[(Paysafe 3D Secure API<br/>mock server)]
+    paysafe -- "JSON" --> app
+    app -- "readable result" --> client
+```
+
+The app maps Paysafe's JSON responses to Java models (`EnrollmentCheck`, `Authentication`, `Monitor`...) and returns a human-readable result.
+
+## Tech stack
+
+Java 8 · Spring Boot 2.2 (Web) · RestTemplate · Maven
 
 ## Build and run
 
-```console
+```bash
 mvn clean install
 java -jar target/paysafe-api-client-0.0.1-SNAPSHOT.jar
 ```
+
+The app starts on `http://localhost:8090` and calls Paysafe's public mock server, so no credentials are needed.
+
+**Configuration** (optional, via environment variables):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PAYSAFE_TEST_ACCOUNT_ID` | `1001679850` (mock account) | Account used for the test calls |
 
 ## Usage
 
@@ -64,3 +93,10 @@ POST ==> /threedsecure/v1/accounts/{account_id}/enrollmentchecks/{enrollmentchec
 GET  ==> /threedsecure/v1/accounts/{account_id}/authentications/{authentication_id}
 GET  ==> /threedsecure/v1/accounts/{account_id}/authentications/{authentication_id}?fields=enrollmentchecks
 ```
+## About
+
+Built by [Stiliyan Vasilev](https://github.com/stiliyanv). Documentation, configuration clean-up and CI were added with AI assistance (Claude).
+
+## License
+
+[MIT](LICENSE)

@@ -29,3 +29,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local secrets ###
+.env
+
+### IDE / OS ###
+.idea/
+*.iml
+.vscode/
+.DS_Store
