@@ -93,10 +93,3 @@ POST ==> /threedsecure/v1/accounts/{account_id}/enrollmentchecks/{enrollmentchec
 GET  ==> /threedsecure/v1/accounts/{account_id}/authentications/{authentication_id}
 GET  ==> /threedsecure/v1/accounts/{account_id}/authentications/{authentication_id}?fields=enrollmentchecks
 ```
-## About
-
-Built by [Stiliyan Vasilev](https://github.com/stiliyanv). Documentation, configuration clean-up and CI were added with AI assistance (Claude).
-
-## License
-
-[MIT](LICENSE)
